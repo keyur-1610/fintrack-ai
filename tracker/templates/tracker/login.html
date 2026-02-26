@@ -1,0 +1,48 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+
+{% if form.errors %}
+    <div style="color: red; margin-bottom: 10px;">
+        Invalid username or password
+    </div>
+{% endif %}
+
+<div class="flex justify-center items-center min-h-[70vh]">
+
+    <div class="glass p-10 w-full max-w-md text-white">
+
+        <h2 class="text-3xl font-bold mb-6 text-center">
+            Welcome Back 👋
+        </h2>
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label class="block mb-1">Username</label>
+                {{ form.username }}
+            </div>
+
+            <div>
+                <label class="block mb-1">Password</label>
+                {{ form.password }}
+            </div>
+
+            <button type="submit"
+                    class="w-full py-2 bg-indigo-600 rounded-lg hover:bg-indigo-700 transition">
+                Login
+            </button>
+        </form>
+
+        <p class="text-sm mt-6 text-center">
+            Don't have an account?
+            <a href="{% url 'signup' %}" class="text-yellow-400 hover:underline">
+                Create one
+            </a>
+        </p>
+                                     
+    </div>
+
+</div>
+
+{% endblock %}

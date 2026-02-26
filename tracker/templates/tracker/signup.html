@@ -1,0 +1,47 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+
+<div class="flex justify-center items-center min-h-[70vh]">
+
+    <div class="glass p-10 w-full max-w-md text-white">
+
+        <h2 class="text-3xl font-bold mb-6 text-center">
+            Create Account 🚀
+        </h2>
+
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label class="block mb-1">Username</label>
+                {{ form.username }}
+            </div>
+
+            <div>
+                <label class="block mb-1">Password</label>
+                {{ form.password1 }}
+            </div>
+
+            <div>
+                <label class="block mb-1">Confirm Password</label>
+                {{ form.password2 }}
+            </div>
+
+            <button type="submit"
+                    class="w-full py-2 bg-green-600 rounded-lg hover:bg-green-700 transition">
+                Sign Up
+            </button>
+        </form>
+
+        <p class="text-sm mt-6 text-center">
+            Already have an account?
+            <a href="{% url 'login' %}" class="text-yellow-400 hover:underline">
+                Login
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,82 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FinTrack AI</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* Background image */
+.bg-image {
+    position: fixed;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1600&q=80')
+                no-repeat center center;
+    background-size: cover;
+    z-index: -2;
+}
+
+/* Dark overlay */
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: -1;
+}
+
+/* Glass effect */
+.glass {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.glass-hover:hover {
+    transform: translateY(-5px);
+    transition: 0.3s ease;
+}
+</style>
+</head>
+
+<body class="text-white">
+
+<!-- Background layers -->
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
+
+<!-- NAVBAR -->
+<nav class="glass flex justify-between items-center px-8 py-4 m-6">
+    <h1 class="text-2xl font-bold">💎 FinTrack AI</h1>
+
+    <div class="flex gap-4 items-center">
+        <a href="{% url 'add_transaction' %}"
+           class="px-4 py-2 bg-green-500 rounded-xl hover:bg-green-600">
+           ➕ Add
+        </a>
+
+        <a href="{% url 'export_csv' %}"
+           class="px-4 py-2 bg-yellow-400 text-black rounded-xl hover:bg-yellow-500">
+           📤 Export
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="px-4 py-2 bg-red-500 rounded-xl hover:bg-red-600">
+                🚪 Logout
+            </button>
+        </form>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="px-10 pb-16 relative z-10">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

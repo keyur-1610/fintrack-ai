@@ -1,0 +1,102 @@
+{% extends 'tracker/base.html' %}
+{% block content %}
+
+<!-- HERO -->
+<div class="glass rounded-3xl p-8 mb-12 flex flex-col md:flex-row justify-between items-center">
+
+    <div>
+        <h2 class="text-4xl font-bold mb-3">Welcome Back 👋</h2>
+        <p class="opacity-80">
+            Monitor your finances with clarity and intelligence.
+        </p>
+    </div>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/2331/2331949.png"
+         class="w-32 mt-6 md:mt-0">
+</div>
+
+<!-- STATS -->
+<div class="grid md:grid-cols-3 gap-10 mb-14">
+
+    <div class="glass glass-hover p-6 rounded-3xl">
+        <p class="opacity-70">Total Income</p>
+        <h2 class="text-3xl font-bold text-green-300 mt-2">
+            ₹ {{ total_income }}
+        </h2>
+    </div>
+
+    <div class="glass glass-hover p-6 rounded-3xl">
+        <p class="opacity-70">Total Expense</p>
+        <h2 class="text-3xl font-bold text-red-300 mt-2">
+            ₹ {{ total_expense }}
+        </h2>
+    </div>
+
+    <div class="glass glass-hover p-6 rounded-3xl">
+        <p class="opacity-70">Net Savings</p>
+        <h2 class="text-3xl font-bold text-indigo-300 mt-2">
+            ₹ {{ net_savings }}
+        </h2>
+    </div>
+
+</div>
+
+<!-- CHARTS -->
+<div class="grid md:grid-cols-2 gap-10">
+
+    <div class="glass p-8 rounded-3xl">
+        <h3 class="mb-6 font-semibold">Expense Breakdown</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="glass p-8 rounded-3xl">
+        <h3 class="mb-6 font-semibold">Monthly Trends</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+
+</div>
+
+<!-- JSON DATA -->
+{{ expense_by_category|json_script:"expenseData" }}
+{{ months|json_script:"monthsData" }}
+{{ income_data|json_script:"incomeData" }}
+{{ expense_data|json_script:"expenseDataBar" }}
+
+<script>
+const expenseData = JSON.parse(document.getElementById('expenseData').textContent);
+const months = JSON.parse(document.getElementById('monthsData').textContent);
+const incomeData = JSON.parse(document.getElementById('incomeData').textContent);
+const expenseDataBar = JSON.parse(document.getElementById('expenseDataBar').textContent);
+
+new Chart(document.getElementById('pieChart'), {
+    type: 'doughnut',
+    data: {
+        labels: expenseData.map(item => item.category),
+        datasets: [{
+            data: expenseData.map(item => item.total),
+            backgroundColor: ['#a78bfa','#f472b6','#facc15','#34d399','#60a5fa']
+        }]
+    }
+});
+
+new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+        labels: months,
+        datasets: [
+            {
+                label: 'Income',
+                data: incomeData,
+                backgroundColor: '#34d399'
+            },
+            {
+                label: 'Expense',
+                data: expenseDataBar,
+                backgroundColor: '#f87171'
+            }
+        ]
+    }
+});
+</script>
+
+{% endblock %}
