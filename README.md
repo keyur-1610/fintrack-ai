@@ -40,5 +40,5 @@ It allows users to track income and expenses, visualize financial trends, and pr
 Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/fintrack-ai.git
+git clone https://github.com/keyur-1610/fintrack-ai.git
 cd fintrack-ai
